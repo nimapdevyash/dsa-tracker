@@ -1,26 +1,175 @@
 @import "tailwindcss";
 
+@theme {
+  --color-bg: #09101c;
+  --color-surf-1: #0f1929;
+  --color-surf-2: #162133;
+  --color-surf-3: #1d2d44;
+  --color-surf-4: #263652;
+  --color-alg: #e8984a;
+  --color-ds: #58a8e0;
+  --color-pat: #9b80e8;
+  --color-easy: #4ac98e;
+  --color-med: #e8c84a;
+  --color-hard: #e86060;
+  --color-t-1: #dce8f5;
+  --color-t-2: #7e9ab8;
+  --color-t-3: #4c6580;
+
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* CSS custom properties for use in JS/inline styles */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg:      #09101c;
+  --surf-1:  #0f1929;
+  --surf-2:  #162133;
+  --surf-3:  #1d2d44;
+  --surf-4:  #263652;
+
+  --bdr:   rgba(80, 120, 180, 0.12);
+  --bdr-2: rgba(80, 120, 180, 0.22);
+  --bdr-3: rgba(80, 120, 180, 0.35);
+
+  --alg:     #e8984a;
+  --alg-dim: rgba(232, 152, 74,  0.12);
+  --ds:      #58a8e0;
+  --ds-dim:  rgba(88,  168, 224, 0.12);
+  --pat:     #9b80e8;
+  --pat-dim: rgba(155, 128, 232, 0.12);
+
+  --easy: #4ac98e;
+  --med:  #e8c84a;
+  --hard: #e86060;
+
+  --t1: #dce8f5;
+  --t2: #7e9ab8;
+  --t3: #4c6580;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── Reset ──────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Scrollbars ─────────────────────────────────────────── */
+::-webkit-scrollbar            { width: 4px; height: 4px; }
+::-webkit-scrollbar-track      { background: transparent; }
+::-webkit-scrollbar-thumb      { background: var(--surf-4); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--bdr-3); }
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--surf-4) transparent;
+}
+
+/* ── Base ───────────────────────────────────────────────── */
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  font-feature-settings: "cv11", "ss01";
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100%;
+  background-color: var(--bg);
+  color: var(--t1);
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Focus ring ─────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--ds);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Selection ──────────────────────────────────────────── */
+::selection {
+  background: rgba(88, 168, 224, 0.25);
+  color: var(--t1);
+}
+
+/* ── Typography helpers ─────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--t1);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--ds);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+a:hover { color: var(--t1); }
+
+code, kbd, pre, samp {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+  font-size: 0.875em;
+}
+
+/* ── Utility: transition ────────────────────────────────── */
+.transition-fast { transition: all 120ms ease; }
+.transition-base { transition: all 180ms ease; }
+.transition-slow { transition: all 280ms ease; }
+
+/* ── Skeleton shimmer ───────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surf-2) 25%,
+    var(--surf-3) 50%,
+    var(--surf-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Glow accents ───────────────────────────────────────── */
+.glow-alg { box-shadow: 0 0 16px rgba(232, 152, 74,  0.18); }
+.glow-ds  { box-shadow: 0 0 16px rgba(88,  168, 224, 0.18); }
+.glow-pat { box-shadow: 0 0 16px rgba(155, 128, 232, 0.18); }
+
+/* ── Card baseline ──────────────────────────────────────── */
+.card {
+  background: var(--surf-1);
+  border: 1px solid var(--bdr);
+  border-radius: var(--radius-lg);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.card:hover {
+  border-color: var(--bdr-2);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Progress bar fill animations ──────────────────────── */
+@keyframes fillBar {
+  from { width: 0%; }
+  to   { width: var(--fill-width); }
+}
+.fill-animated {
+  animation: fillBar 600ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
